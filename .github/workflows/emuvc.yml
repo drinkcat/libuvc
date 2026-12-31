@@ -12,7 +12,7 @@ name: emuvc
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "master", "emuvc-windows-try" ]
   pull_request:
     branches: [ "master" ]
 
@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: drinkcat/emuvc
-          ref: ${{ inputs.emuvc_ref || 'main' }}
+          ref: ${{ inputs.emuvc_ref || 'win-shim' }}
           path: emuvc
 
       - name: Install dependencies
@@ -130,7 +130,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: drinkcat/emuvc
-          ref: ${{ inputs.emuvc_ref || 'main' }}
+          ref: ${{ inputs.emuvc_ref || 'win-shim' }}
           path: emuvc
 
       - name: Install Rust
